@@ -3,15 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import stockistsData from "@/content/stockists.json";
 
-const STOCKISTS = [
-  {
-    name: "EG On The Move",
-    detail: "Forecourt & convenience stores across the UK",
-    logo: "/egotm-logo.svg",
-    locatorUrl: "https://eg-otm.com/locator",
-  },
-];
+const STOCKISTS: {
+  name: string;
+  detail: string;
+  logo: string;
+  locatorUrl: string;
+}[] = stockistsData.items;
 
 export default function WhereToBuy() {
   const [email, setEmail] = useState("");

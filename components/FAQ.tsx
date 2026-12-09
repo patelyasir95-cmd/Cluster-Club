@@ -2,45 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import faqsData from "@/content/faqs.json";
 
-const faqs = [
-  {
-    q: "What makes your Belgian chocolate nut clusters unique?",
-    a: "Our clusters contain over 50% premium nuts: walnuts, almonds and hazelnuts, coated in rich Belgian chocolate. That's not a snack pretending to be healthy. That's a snack that actually earns its place.",
-  },
-  {
-    q: "How long is the shelf life of your chocolate nut clusters?",
-    a: "Our clusters have a shelf life of one year. Store them in a cool, dry place and reseal the zip-lock pouch after opening to keep them at their best.",
-  },
-  {
-    q: "Are your products suitable for individuals with nut allergies?",
-    a: "Unfortunately, no. Our clusters contain a significant amount of nuts and are not suitable for anyone with nut allergies.",
-  },
-  {
-    q: "I have an idea for a new flavour. How do I tell you about it?",
-    a: "We love hearing from the people who eat our clusters. Drop us a message on the Contact page and tell us exactly what you're thinking. We're always listening.",
-  },
-  {
-    q: "Are your chocolate nut clusters gluten-free?",
-    a: "Our current range is not certified gluten-free. That said, our team is already working on a gluten-free cluster. Watch this space.",
-  },
-  {
-    q: "What is the best way to store the chocolate nut clusters?",
-    a: "Reseal the zip-lock pouch and store in a cool, dry place away from direct sunlight. Avoid the fridge. Nobody wants a fridge-cold cluster.",
-  },
-  {
-    q: "Are your products ethically sourced?",
-    a: "Yes. Our chocolate is Cocoa Horizons certified, meaning the cocoa is sourced responsibly and farmers are supported fairly.",
-  },
-  {
-    q: "I'm not happy with the product I bought. How do I contact you?",
-    a: "That would be our fault, not yours. Head to the Contact page and tell us what went wrong. We'll make it right.",
-  },
-  {
-    q: "Are your chocolate nut clusters suitable for vegetarians or vegans?",
-    a: "Our clusters are suitable for vegetarians. They do contain dairy, so they're not suitable for vegans, but we hear you and we're always developing new products.",
-  },
-];
+const faqs: { q: string; a: string }[] = faqsData.items;
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

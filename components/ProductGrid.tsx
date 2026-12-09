@@ -3,33 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import productsData from "@/content/products.json";
 
-const products = [
-  {
-    name: "Milk Chocolate Nut Clusters",
-    short: "Milk Chocolate",
-    image: "/pouch-milk.png",
-    bg: "#8B4A1C",
-    textColor: "#FFFFFF",
-    nuts: "Walnuts, Almonds & Hazelnuts",
-  },
-  {
-    name: "White Chocolate & Cranberry Nut Clusters",
-    short: "White Choc & Cranberry",
-    image: "/pouch-white.png",
-    bg: "#D41B1B",
-    textColor: "#FFFFFF",
-    nuts: "Walnuts, Almonds & Hazelnuts",
-  },
-  {
-    name: "Orange Milk Chocolate Nut Clusters",
-    short: "Orange Milk Chocolate",
-    image: "/pouch-orange.png",
-    bg: "#E8771A",
-    textColor: "#FFFFFF",
-    nuts: "Walnuts, Almonds & Hazelnuts",
-  },
-];
+type Product = {
+  name: string;
+  short: string;
+  image: string;
+  bg: string;
+  nuts: string;
+};
+
+const products: Product[] = productsData.items;
 
 export default function ProductGrid() {
   return (
