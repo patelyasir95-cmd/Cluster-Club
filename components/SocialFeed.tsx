@@ -1,24 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import reviewsData from "@/content/reviews.json";
 
-const reviews = [
-  {
-    text: "Finally a snack that actually satisfies. I'm not reaching for biscuits after these.",
-    author: "Sarah M.",
-    stars: 5,
-  },
-  {
-    text: "The orange milk chocolate ones are dangerously good. Don't say I didn't warn you.",
-    author: "James K.",
-    stars: 5,
-  },
-  {
-    text: "Bought for my partner as a 'healthy' treat. We've now ordered three more bags.",
-    author: "Rachel T.",
-    stars: 5,
-  },
-];
+const reviews: { text: string; author: string; stars: number }[] = reviewsData.items;
 
 export default function SocialFeed() {
   return (

@@ -1,0 +1,75 @@
+backend:
+  name: github
+  repo: patelyasir95-cmd/Cluster-Club
+  branch: main
+  base_url: https://www.clusterclub.co.uk
+  auth_endpoint: api/auth
+
+# Changes are saved straight to the site (each save redeploys it).
+publish_mode: simple
+
+media_folder: public/uploads
+public_folder: /uploads
+
+
+collections:
+  - name: site
+    label: Website content
+    files:
+      - name: products
+        label: Products (The Range)
+        file: content/products.json
+        fields:
+          - label: Products
+            name: items
+            widget: list
+            label_singular: product
+            summary: "{{fields.short}}"
+            fields:
+              - { label: Full name, name: name, widget: string, hint: "e.g. Milk Chocolate Nut Clusters" }
+              - { label: Short name (shown on the card), name: short, widget: string }
+              - { label: Pouch image, name: image, widget: image, hint: "Use a transparent PNG for best results" }
+              - { label: Card colour, name: bg, widget: color, hint: "Background colour of the product card" }
+              - { label: Nuts line, name: nuts, widget: string }
+
+      - name: faqs
+        label: FAQs
+        file: content/faqs.json
+        fields:
+          - label: Questions
+            name: items
+            widget: list
+            label_singular: question
+            summary: "{{fields.q}}"
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+
+      - name: reviews
+        label: Customer reviews
+        file: content/reviews.json
+        fields:
+          - label: Reviews
+            name: items
+            widget: list
+            label_singular: review
+            summary: "{{fields.author}}: {{fields.text}}"
+            fields:
+              - { label: Review text, name: text, widget: text }
+              - { label: Name, name: author, widget: string, hint: "e.g. Sarah M." }
+              - { label: Stars, name: stars, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+
+      - name: stockists
+        label: Stockists (Where to find us)
+        file: content/stockists.json
+        fields:
+          - label: Stockists
+            name: items
+            widget: list
+            label_singular: stockist
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Description, name: detail, widget: string }
+              - { label: Logo, name: logo, widget: image }
+              - { label: Store locator link, name: locatorUrl, widget: string, hint: "Full link starting with https://" }
