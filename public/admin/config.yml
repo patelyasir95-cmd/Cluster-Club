@@ -2,7 +2,7 @@ backend:
   name: github
   repo: patelyasir95-cmd/Cluster-Club
   branch: main
-  base_url: https://www.clusterclub.co.uk
+  base_url: https://clusterclub.co.uk
   auth_endpoint: api/auth
 
 # Changes are saved straight to the site (each save redeploys it).
